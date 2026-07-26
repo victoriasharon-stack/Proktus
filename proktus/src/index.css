@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink text-paper font-sans antialiased;
+  background-image:
+    radial-gradient(900px 480px at 12% -8%, rgba(76, 141, 255, 0.14), transparent 60%),
+    radial-gradient(700px 420px at 96% 4%, rgba(67, 197, 158, 0.07), transparent 62%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(76, 141, 255, 0.32);
+}
+
+*:focus-visible {
+  outline: 2px solid #4c8dff;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-mute;
+  }
+
+  .panel {
+    @apply rounded-md border border-line bg-panel/70 backdrop-blur-[2px];
+  }
+
+  .panel-flat {
+    @apply rounded-md border border-line bg-slab;
+  }
+
+  .hair {
+    @apply border-b border-line;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border px-4 py-2.5
+           text-sm font-medium transition-colors duration-150 disabled:opacity-40
+           disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn border-blue/70 bg-blue/90 text-ink hover:bg-blue;
+  }
+
+  .btn-ghost {
+    @apply btn border-line2 bg-transparent text-paper hover:border-blue/70 hover:text-blue;
+  }
+
+  .btn-quiet {
+    @apply btn border-transparent bg-raise text-mute hover:text-paper;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-line2 bg-raise
+           px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-mute;
+  }
+
+  .field {
+    @apply w-full rounded border border-line bg-slab px-3 py-2 text-sm text-paper
+           focus:border-blue focus:outline-none;
+  }
+
+  .rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.dot-live {
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* thin scrollbars inside panels */
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #1f3355; border-radius: 4px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
